@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block title %}Confirm Delete - TODO App{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-6">
+        <h2>Confirm Deletion</h2>
+
+        <p>Are you sure you want to delete the TODO item "<strong>{{ todo.title }}</strong>"?</p>
+
+        <form method="post">
+            {% csrf_token %}
+            <p>
+                <button type="submit" class="btn btn-danger">Yes, Delete</button>
+                <a href="{% url 'todo_list' %}" class="btn btn-secondary">Cancel</a>
+            </p>
+        </form>
+    </div>
+</div>
+{% endblock %}
