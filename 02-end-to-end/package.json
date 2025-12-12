@@ -1,0 +1,31 @@
+{
+  "name": "coding-interview-platform",
+  "version": "1.0.0",
+  "description": "Online coding interview platform with real-time collaboration",
+  "main": "index.js",
+  "scripts": {
+    "dev": "concurrently \"npm run server\" \"npm run client\"",
+    "server": "cd backend && npm run dev",
+    "client": "cd frontend && npm run dev",
+    "start": "concurrently \"npm run server:start\" \"npm run client:start\"",
+    "server:start": "cd backend && npm start",
+    "client:start": "cd backend && npx serve -s ../frontend/dist",
+    "test": "cd backend && npm test"
+  },
+  "keywords": [
+    "coding",
+    "interview",
+    "collaboration",
+    "real-time",
+    "editor"
+  ],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  },
+  "workspaces": [
+    "frontend",
+    "backend"
+  ]
+}

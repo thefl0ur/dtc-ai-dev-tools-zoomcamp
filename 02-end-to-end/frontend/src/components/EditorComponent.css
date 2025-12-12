@@ -1,0 +1,82 @@
+.editor-component {
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 100px);
+    gap: 10px;
+}
+
+.editor-pane {
+    flex: 1;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.controls-and-output {
+    display: flex;
+    flex-direction: column;
+    height: 30%;
+    min-height: 150px;
+}
+
+.execution-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.execute-btn {
+    padding: 8px 16px;
+    background-color: #4caf50;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.execute-btn:hover:not(:disabled) {
+    background-color: #45a049;
+}
+
+.execute-btn:disabled {
+    background-color: #cccccc;
+    cursor: not-allowed;
+}
+
+.users-list {
+    font-size: 14px;
+    color: #666;
+    padding: 5px 10px;
+    background-color: #f0f0f0;
+    border-radius: 4px;
+    flex: 1;
+    text-align: right;
+}
+
+.output-pane {
+    flex: 1;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    padding: 10px;
+    background-color: #000;
+    color: #0f0;
+    overflow: auto;
+    font-family: monospace;
+    font-size: 14px;
+}
+
+.output-pane h3 {
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-size: 16px;
+}
+
+.output-pane pre {
+    margin: 0;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+}

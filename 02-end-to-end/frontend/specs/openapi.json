@@ -1,0 +1,280 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Coding Interview Platform API",
+    "version": "1.0.0",
+    "description": "API for the online coding interview platform"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:3001/api",
+      "description": "Development server"
+    }
+  ],
+  "paths": {
+    "/execute": {
+      "post": {
+        "summary": "Execute code in a safe environment",
+        "description": "Safely execute code in multiple programming languages",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["code", "language"],
+                "properties": {
+                  "code": {
+                    "type": "string",
+                    "description": "The source code to execute",
+                    "example": "console.log('Hello World');"
+                  },
+                  "language": {
+                    "type": "string",
+                    "description": "The programming language of the code",
+                    "enum": ["javascript", "python", "java", "cpp"],
+                    "example": "javascript"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Code executed successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "output": {
+                      "type": "string",
+                      "description": "The output from executing the code",
+                      "example": "Hello World"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "example": "Code or language is required"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Execution error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "example": "Execution timeout"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/languages": {
+      "get": {
+        "summary": "Get supported programming languages",
+        "description": "Returns a list of all supported programming languages for code execution",
+        "responses": {
+          "200": {
+            "description": "List of supported languages",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "languages": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "example": ["javascript", "python", "java", "cpp"]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/rooms": {
+      "post": {
+        "summary": "Create a new interview room",
+        "description": "Creates a new room for coding interviews",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["roomId", "userInfo"],
+                "properties": {
+                  "roomId": {
+                    "type": "string",
+                    "description": "The ID of the room to create",
+                    "example": "ABC123"
+                  },
+                  "userInfo": {
+                    "type": "object",
+                    "description": "Information about the user creating the room",
+                    "properties": {
+                      "username": {
+                        "type": "string",
+                        "example": "interviewer"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Room created successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "roomId": {
+                      "type": "string",
+                      "example": "ABC123"
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Room created successfully"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Room already exists",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "example": "Room already exists"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/rooms/{roomId}": {
+      "get": {
+        "summary": "Get information about a room",
+        "description": "Retrieves information about a specific interview room",
+        "parameters": [
+          {
+            "name": "roomId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "The ID of the room to retrieve"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Room information retrieved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "roomId": {
+                      "type": "string",
+                      "example": "ABC123"
+                    },
+                    "users": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "username": {
+                            "type": "string",
+                            "example": "user1"
+                          }
+                        }
+                      }
+                    },
+                    "code": {
+                      "type": "string",
+                      "example": "// Code in the room..."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Room not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "example": "Room not found"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "User": {
+        "type": "object",
+        "properties": {
+          "username": {
+            "type": "string",
+            "example": "john_doe"
+          }
+        }
+      }
+    }
+  }
+}
